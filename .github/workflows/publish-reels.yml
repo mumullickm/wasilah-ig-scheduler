@@ -5,8 +5,11 @@ name: Wasilah Reels publish
 # simply find nothing due. Self-healing.
 on:
   schedule:
-    - cron: '10 15 * * *'   # batch-1 reels 21:00 BD (ends 3 Aug)
-    - cron: '5 16 * * *'    # batch-2 reels 22:00 BD (from 5 Aug)
+    # Every 30 minutes. GitHub starts this repo's scheduled runs hours late
+    # (seen Dec 2026 to Jan 2027), so fixed daily times posted hours off.
+    # A steady tick posts each due item within about 30 minutes of its
+    # slot however late the ticks start. The queue's iso time is the slot.
+    - cron: '20,50 * * * *'
   workflow_dispatch:
 
 permissions:
