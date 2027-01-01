@@ -42,6 +42,8 @@ def asset_id(sid):
 
 
 def image_url(sid):
+    if sid.startswith("b5s-"):
+        return f"{CFG['batch5Base']}/{sid.rsplit('-', 1)[0]}.jpg"
     if sid.startswith("b5-"):
         return f"{CFG['batch5Base']}/{sid}.jpg"
     return f"{STATIC_BASE}/{asset_id(sid)}.jpg"
