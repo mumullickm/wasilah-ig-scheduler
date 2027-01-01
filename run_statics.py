@@ -41,7 +41,10 @@ def asset_id(sid):
     return m.group(1) if m else sid
 
 
-def image_url(sid): return f"{STATIC_BASE}/{asset_id(sid)}.jpg"
+def image_url(sid):
+    if sid.startswith("b5-"):
+        return f"{CFG['batch5Base']}/{sid}.jpg"
+    return f"{STATIC_BASE}/{asset_id(sid)}.jpg"
 
 
 def publish_ig_image(ig, sid):
